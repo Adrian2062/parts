@@ -2,157 +2,176 @@ import React from 'react';
 import { 
   TrendingUp, TrendingDown, DollarSign, ShoppingBag, 
   PieChart, Users, ArrowUpRight, MoreVertical,
-  Calendar, Download, CheckCircle, Clock
+  Calendar, Download, CheckCircle, Clock, ArrowRight,
+  Target, Zap, Activity, ChevronRight
 } from 'lucide-react';
 
-const StatCard = ({ title, value, change, isPositive, icon: Icon, colorClass }) => (
-  <div className="bg-white rounded-xl shadow-material relative p-6 mt-10 transition-all hover:scale-[1.02] duration-200 border border-slate-100">
-    <div className={`absolute -top-6 left-4 w-16 h-16 rounded-xl flex items-center justify-center text-white shadow-header ${colorClass}`}>
-      <Icon size={24} />
-    </div>
-    <div className="text-right pb-2">
-      <p className="text-[11px] font-extrabold text-text-muted uppercase tracking-widest mb-1">{title}</p>
-      <h3 className="text-3xl font-extrabold text-text-main m-0 tracking-tighter">{value}</h3>
-    </div>
-    <div className="border-t border-[#f0f2f5] pt-4 mt-3 text-xs flex items-center gap-1 font-bold">
-      <span className={`flex items-center gap-0.5 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
-        {isPositive ? <ArrowUpRight size={14} className="stroke-[3px]" /> : <TrendingDown size={14} className="stroke-[3px]" />}
+const StatCard = ({ title, value, change, isPositive, icon: Icon }) => (
+  <div className="bg-white rounded-[30px] shadow-premium p-8 transition-all duration-300 hover:-translate-y-1 border border-black/5">
+    <div className="flex justify-between items-start mb-6">
+      <div className="w-14 h-14 rounded-2xl bg-secondary text-primary flex items-center justify-center shadow-lg">
+        <Icon size={28} />
+      </div>
+      <div className={`flex items-center gap-1 text-[10px] font-black px-3 py-1 rounded-pill ${isPositive ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}`}>
+        {isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
         {change}
-      </span>
-      <span className="text-text-muted font-medium ml-1">than yesterday</span>
+      </div>
+    </div>
+    <div>
+      <p className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em] mb-1">{title}</p>
+      <h3 className="text-3xl font-black text-secondary m-0 tracking-tighter italic uppercase">{value}</h3>
     </div>
   </div>
 );
 
 const FinancialDashboard = () => {
   return (
-    <div className="pb-10">
-      {/* Page Header */}
-      <div className="flex justify-between items-center mb-10">
-        <div>
-          <h2 className="text-2xl font-extrabold text-text-main m-0 tracking-tight">Financial Nerve Center</h2>
-          <p className="text-text-muted text-sm font-medium mt-1">Real-time revenue tracking and performance analytics.</p>
-        </div>
-        <div className="flex gap-3">
-          <button className="px-5 py-2.5 rounded-xl border border-[#d2d6da] bg-white text-text-main text-xs font-extrabold uppercase tracking-widest flex items-center gap-2 hover:bg-slate-50 transition-all shadow-sm">
-            <Calendar size={16} /> Last 30 Days
-          </button>
-          <button className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-extrabold uppercase tracking-widest flex items-center gap-2 hover:bg-black shadow-header transition-all transform active:scale-95">
-            <Download size={16} /> Export Report
-          </button>
-        </div>
-      </div>
-
-      {/* Statistics Grid */}
-      <div className="grid grid-cols-4 gap-6 mb-12">
-        <StatCard title="Daily Revenue" value="$2,450" change="+15%" isPositive={true} icon={DollarSign} colorClass="bg-blue-gradient" />
-        <StatCard title="New Orders" value="48" change="+8%" isPositive={true} icon={ShoppingBag} colorClass="bg-pink-gradient" />
-        <StatCard title="Active Vendors" value="12" change="0%" isPositive={true} icon={Users} colorClass="bg-green-gradient" />
-        <StatCard title="Pending Payouts" value="$1,200" change="+32%" isPositive={false} icon={Clock} colorClass="bg-orange-gradient" />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Advanced Transaction Table */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-material relative mt-10 overflow-hidden border border-slate-100">
-          <div className="absolute top-0 left-0 right-0 h-16 rounded-t-xl flex items-center px-6 text-white shadow-header bg-dark-gradient">
-            <div className="flex justify-between w-full items-center">
-              <h4 className="m-0 text-base font-bold">Recent Financial Activity</h4>
-              <MoreVertical size={20} className="text-white/40 cursor-pointer hover:text-white transition-colors" />
+    <div className="pb-10 animate-in fade-in duration-500">
+      {/* Dynamic Strategic Header */}
+      <div className="bg-secondary rounded-[40px] p-12 mb-10 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[60%] h-full bg-primary/5 rounded-full blur-[120px]"></div>
+        <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+              <p className="text-[11px] font-black text-primary uppercase tracking-[0.4em] m-0">Economic Terminal</p>
             </div>
+            <h2 className="text-5xl font-black text-white m-0 tracking-tighter uppercase italic leading-none">Financial <br /> <span className="text-primary underline decoration-primary/20 underline-offset-[12px]">Nerve Center</span></h2>
+            <p className="text-white/40 text-base font-medium mt-8 max-w-[500px] leading-relaxed">Real-time revenue tracking, fleet performance metrics, and global procurement analytics for elite operations.</p>
           </div>
-          <div className="mt-20">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button className="px-8 py-4 rounded-pill bg-white/5 border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] flex items-center gap-3 hover:bg-white/10 transition-all">
+              <Calendar size={16} className="text-primary" /> Last 30 Cycles
+            </button>
+            <button className="btn-primary flex items-center gap-3">
+              <Download size={16} /> Export Intelligence
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Primary Statistics */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <StatCard title="Daily Revenue" value="$2,450.00" change="+15%" isPositive={true} icon={DollarSign} />
+        <StatCard title="New Bookings" value="48" change="+8%" isPositive={true} icon={ShoppingBag} />
+        <StatCard title="Partner Nodes" value="12" change="Stable" isPositive={true} icon={Users} />
+        <StatCard title="Dormant Capital" value="$1,200.00" change="+32%" isPositive={false} icon={Clock} />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        {/* Intelligence Ledger */}
+        <div className="lg:col-span-2 bg-white rounded-[35px] shadow-premium overflow-hidden border border-black/5">
+          <div className="bg-secondary px-10 py-8 flex items-center justify-between">
+            <div>
+              <h4 className="m-0 text-white text-xl font-black tracking-tight uppercase italic">Strategic Ledger</h4>
+              <p className="text-white/30 text-[10px] font-black uppercase tracking-widest mt-1">Real-time Transaction Stream</p>
+            </div>
+            <button className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-primary hover:bg-white/10 transition-all">
+               <MoreVertical size={20} />
+            </button>
+          </div>
+          
+          <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr>
-                  <th className="pl-6 py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">TRANSACTION</th>
-                  <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">DATE</th>
-                  <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">AMOUNT</th>
-                  <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">STATUS</th>
-                  <th className="pr-6 py-4 border-b border-[#f0f2f5] text-right"></th>
+                <tr className="bg-bg-main/50">
+                  <th className="pl-10 py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Transaction Protocol</th>
+                  <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Timestamp</th>
+                  <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Value</th>
+                  <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Protocol Status</th>
+                  <th className="pr-10 py-5 text-right"></th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  { id: '#TRX-9901', desc: 'Bulk Engine Oil Purchase', date: 'Today, 12:45 PM', amount: '-$1,250.00', status: 'COMPLETED', color: '#10b981' },
-                  { id: '#TRX-9902', desc: 'Customer Payment - INV-44', date: 'Today, 10:30 AM', amount: '+$450.00', status: 'PENDING', color: '#f59e0b' },
-                  { id: '#TRX-9903', desc: 'Staff Salary - April', date: 'Yesterday', amount: '-$5,400.00', status: 'COMPLETED', color: '#10b981' },
-                  { id: '#TRX-9904', desc: 'Vendor Refund', date: 'Apr 25, 2024', amount: '+$120.00', status: 'CANCELLED', color: '#ef4444' },
+                  { id: '#TRX-9901', desc: 'Bulk Parts Procurement', date: 'Today, 12:45 PM', amount: '-$1,250.00', status: 'AUTHORIZED', color: '#FFCA08' },
+                  { id: '#TRX-9902', desc: 'Sales Transaction - INV-44', date: 'Today, 10:30 AM', amount: '+$450.00', status: 'PENDING', color: '#6c757d' },
+                  { id: '#TRX-9903', desc: 'Staff Salary - Quarter 1', date: 'Yesterday', amount: '-$5,400.00', status: 'AUTHORIZED', color: '#FFCA08' },
+                  { id: '#TRX-9904', desc: 'Vendor Rebate', date: 'Apr 25, 2024', amount: '+$120.00', status: 'HALTED', color: '#ef4444' },
                 ].map((trx, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                    <td className="pl-6 py-5 border-b border-[#f0f2f5]">
+                  <tr key={idx} className="group hover:bg-bg-main/30 transition-colors">
+                    <td className="pl-10 py-6 border-b border-black/5">
                       <div className="flex items-center gap-4">
-                        <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-text-muted shadow-sm">
-                          <TrendingUp size={16} className={trx.amount.startsWith('+') ? 'text-green-500' : 'text-red-500'} />
+                        <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary shadow-lg group-hover:scale-110 transition-transform">
+                          <TrendingUp size={16} className={trx.amount.startsWith('+') ? 'text-primary' : 'text-white/40'} />
                         </div>
                         <div>
-                          <p className="font-extrabold text-sm m-0 text-text-main leading-tight">{trx.desc}</p>
-                          <p className="text-[10px] text-text-muted m-0 font-bold uppercase tracking-wider mt-0.5">{trx.id}</p>
+                          <p className="font-black text-sm m-0 text-secondary tracking-tight leading-none mb-1.5">{trx.desc}</p>
+                          <p className="text-[9px] text-text-muted m-0 font-black uppercase tracking-widest">{trx.id}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-5 border-b border-[#f0f2f5]">
-                      <p className="text-[13px] text-text-muted m-0 font-extrabold">{trx.date}</p>
+                    <td className="py-6 border-b border-black/5">
+                      <p className="text-[12px] text-text-muted m-0 font-bold uppercase tracking-tighter">{trx.date}</p>
                     </td>
-                    <td className="py-5 border-b border-[#f0f2f5]">
-                      <p className={`text-sm font-extrabold m-0 tracking-tight ${trx.amount.startsWith('+') ? 'text-green-500' : 'text-text-main'}`}>{trx.amount}</p>
+                    <td className="py-6 border-b border-black/5">
+                      <p className={`text-sm font-black m-0 tracking-tight italic ${trx.amount.startsWith('+') ? 'text-primary' : 'text-secondary'}`}>{trx.amount}</p>
                     </td>
-                    <td className="py-5 border-b border-[#f0f2f5]">
-                      <span className="text-[10px] font-extrabold px-3 py-1 rounded-md tracking-wider border uppercase shadow-sm" style={{ color: trx.color, backgroundColor: `${trx.color}15`, borderColor: `${trx.color}30` }}>
+                    <td className="py-6 border-b border-black/5">
+                      <span className="text-[9px] font-black px-4 py-1.5 rounded-pill tracking-widest border uppercase shadow-sm" style={{ color: trx.color === '#FFCA08' ? '#111111' : trx.color, backgroundColor: trx.color === '#FFCA08' ? '#FFCA08' : `${trx.color}10`, borderColor: `${trx.color}30` }}>
                         {trx.status}
                       </span>
                     </td>
-                    <td className="pr-6 py-5 border-b border-[#f0f2f5] text-right">
-                      <button className="p-2 rounded-lg bg-slate-50 text-text-muted hover:text-text-main transition-all border border-slate-100">
-                        <MoreVertical size={16} />
-                      </button>
+                    <td className="pr-10 py-6 border-b border-black/5 text-right">
+                       <ChevronRight size={18} className="text-text-muted opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all cursor-pointer" />
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <div className="p-6 text-center border-t border-[#f0f2f5]">
-              <button className="bg-transparent border-none text-blue-500 text-[11px] font-extrabold cursor-pointer hover:text-blue-600 tracking-widest uppercase flex items-center gap-2 mx-auto">
-                <ArrowUpRight size={14} /> VIEW ALL TRANSACTIONS
-              </button>
-            </div>
+          </div>
+          <div className="p-8 bg-bg-main/20 text-center">
+            <button className="bg-transparent border-none text-secondary text-[11px] font-black cursor-pointer hover:text-primary tracking-[0.3em] uppercase flex items-center gap-3 mx-auto transition-colors">
+              Access Full Archive <ArrowRight size={16} />
+            </button>
           </div>
         </div>
 
-        {/* Right Sidebar: Performance Widget */}
-        <div className="bg-white rounded-xl shadow-material relative mt-10 p-8 border border-slate-100">
-          <div className="absolute top-0 left-0 right-0 h-16 rounded-t-xl flex items-center px-6 text-white shadow-header bg-pink-gradient">
-            <h4 className="m-0 text-base font-bold">Revenue Sources</h4>
-          </div>
-          <div className="mt-16">
-            <div className="relative h-56 w-full flex items-center justify-center mb-10">
-              <div className="w-40 h-40 rounded-full border-[18px] border-[#f0f2f5] border-t-pink-500 border-r-blue-500 border-b-green-500 shadow-lg transform rotate-[30deg]"></div>
-              <div className="absolute text-center bg-white w-24 h-24 rounded-full flex flex-col items-center justify-center shadow-inner border border-slate-50">
-                <h4 className="m-0 text-3xl font-extrabold text-text-main tracking-tighter leading-none">84%</h4>
-                <p className="m-0 text-[10px] text-text-muted font-extrabold tracking-widest uppercase mt-1">TARGET</p>
+        {/* Dynamic Performance Widget */}
+        <div className="bg-white rounded-[35px] shadow-premium p-10 border border-black/5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-10">
+              <h4 className="m-0 text-xl font-black text-secondary tracking-tight uppercase italic">Yield Vector</h4>
+              <Target size={20} className="text-primary" />
+            </div>
+            
+            <div className="relative h-64 w-full flex items-center justify-center mb-12">
+              {/* Custom SVG Gauge Style */}
+              <svg className="w-48 h-48 -rotate-90">
+                <circle cx="96" cy="96" r="88" fill="none" stroke="#f1f1f1" strokeWidth="16" />
+                <circle cx="96" cy="96" r="88" fill="none" stroke="#FFCA08" strokeWidth="16" strokeDasharray="552" strokeDashoffset="138" strokeLinecap="round" />
+              </svg>
+              <div className="absolute text-center">
+                <h4 className="m-0 text-5xl font-black text-secondary tracking-tighter leading-none">84<span className="text-2xl text-primary">%</span></h4>
+                <p className="m-0 text-[10px] text-text-muted font-black tracking-[0.3em] uppercase mt-2">Efficiency</p>
               </div>
             </div>
             
-            <div className="flex flex-col gap-6">
+            <div className="space-y-8">
               {[
-                { label: 'Direct Sales', value: 65, color: '#e91e63' },
-                { label: 'Service Fees', value: 25, color: '#2196f3' },
-                { label: 'Subsidies', value: 10, color: '#10b981' }
+                { label: 'Direct Logistics', value: 65, icon: Zap },
+                { label: 'Asset Utilization', value: 25, icon: Target },
+                { label: 'Operational Spares', value: 10, icon: ShoppingBag }
               ].map(item => (
                 <div key={item.label} className="group">
-                  <div className="flex justify-between mb-2 items-center">
+                  <div className="flex justify-between mb-3 items-center">
                     <div className="flex items-center gap-3">
-                      <div className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ background: item.color }}></div>
-                      <span className="text-sm font-extrabold text-text-main tracking-tight group-hover:text-pink-500 transition-colors">{item.label}</span>
+                      <item.icon size={16} className="text-primary group-hover:scale-125 transition-transform" />
+                      <span className="text-xs font-black text-secondary uppercase tracking-widest group-hover:text-primary transition-colors">{item.label}</span>
                     </div>
-                    <span className="text-sm text-text-muted font-extrabold">{item.value}%</span>
+                    <span className="text-xs text-secondary font-black">{item.value}%</span>
                   </div>
-                  <div className="h-1.5 bg-[#f0f2f5] rounded-full overflow-hidden shadow-inner">
-                    <div className="h-full rounded-full transition-all duration-1000 group-hover:brightness-110" style={{ width: `${item.value}%`, background: item.color }}></div>
+                  <div className="h-2 bg-bg-main rounded-pill overflow-hidden shadow-inner p-0.5">
+                    <div className="h-full rounded-pill transition-all duration-1000 bg-secondary" style={{ width: `${item.value}%` }}></div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+          
+          <button className="btn-secondary w-full mt-12 flex items-center justify-center gap-3">
+            Recalibrate Metrics <Activity size={16} />
+          </button>
         </div>
       </div>
     </div>

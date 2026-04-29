@@ -1,47 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  --color-blue-gradient: linear-gradient(195deg, #49a3f1 0%, #1A73E8 100%);
-  --color-pink-gradient: linear-gradient(195deg, #EC407A 0%, #D81B60 100%);
-  --color-green-gradient: linear-gradient(195deg, #66BB6A 0%, #43A047 100%);
-  --color-orange-gradient: linear-gradient(195deg, #FFA726 0%, #FB8C00 100%);
-  --color-dark-gradient: linear-gradient(195deg, #42424a 0%, #191919 100%);
-
-  --color-primary: #1a1a1a;
-  --color-bg-main: #f0f2f5;
-  --color-bg-sidebar: #1a1a1a;
+  --color-primary: #FFCA08;
+  --color-secondary: #111111;
+  --color-bg-main: #f8f9fa;
+  --color-bg-sidebar: #111111;
   --color-bg-card: #ffffff;
-  --color-text-main: #344767;
-  --color-text-muted: #7b809a;
+  --color-text-main: #111111;
+  --color-text-muted: #6c757d;
 
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --color-yellow-gradient: linear-gradient(135deg, #FFCA08 0%, #E5B607 100%);
+  --color-dark-gradient: linear-gradient(135deg, #1A1A1A 0%, #000000 100%);
+  --color-glass: rgba(255, 255, 255, 0.1);
 
-  --shadow-material: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-header: 0 4px 20px 0 rgba(0, 0, 0, 0.14), 0 7px 10px -5px rgba(0, 0, 0, 0.4);
+  --radius-pill: 99px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
 
-  --font-inter: "Inter", sans-serif;
+  --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-accent: 0 10px 20px rgba(255, 202, 8, 0.2);
+
+  --font-roboto: "Roboto", sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-bg-main text-text-main font-inter antialiased;
+    @apply bg-bg-main text-text-main font-roboto antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black tracking-tight;
   }
 }
 
 @layer utilities {
-  .bg-blue-gradient { background: var(--color-blue-gradient); }
-  .bg-pink-gradient { background: var(--color-pink-gradient); }
-  .bg-green-gradient { background: var(--color-green-gradient); }
-  .bg-orange-gradient { background: var(--color-orange-gradient); }
+  .bg-yellow-gradient { background: var(--color-yellow-gradient); }
   .bg-dark-gradient { background: var(--color-dark-gradient); }
-
-  .shadow-material {
-    @apply shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)];
+  
+  .btn-primary {
+    @apply bg-primary text-secondary font-black px-8 py-3 rounded-pill transition-all duration-300 hover:scale-105 hover:shadow-accent active:scale-95 uppercase tracking-widest text-xs;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white font-black px-8 py-3 rounded-pill transition-all duration-300 hover:bg-black hover:scale-105 active:scale-95 uppercase tracking-widest text-xs;
   }
 
-  .shadow-header {
-    @apply shadow-[0_4px_20px_0_rgba(0,0,0,0.14),0_7px_10px_-5px_rgba(0,0,0,0.4)];
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-premium rounded-lg;
+  }
+
+  .wave-divider {
+    position: relative;
+    height: 50px;
+    width: 100%;
+    background: #111111;
+    clip-path: ellipse(60% 100% at 50% 100%);
   }
 }

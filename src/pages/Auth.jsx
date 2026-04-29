@@ -1,161 +1,146 @@
 import React, { useState } from 'react';
-import { 
-  User, Lock, Mail, ChevronRight, ArrowLeft, 
-  ShieldCheck, UserPlus, Car, Settings
-} from 'lucide-react';
+import { Mail, Lock, ArrowRight, ShieldCheck, User, Users, Briefcase, ChevronRight, Zap } from 'lucide-react';
 
 const Auth = ({ onLogin }) => {
   const [isLogin, setIsLogin] = useState(true);
-  const [isForgot, setIsForgot] = useState(false);
-  const [role, setRole] = useState('customer');
   const [email, setEmail] = useState('');
+  const [selectedRole, setSelectedRole] = useState('admin'); // admin, staff, customer
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin({ email, role });
+    onLogin({ email, role: selectedRole });
   };
 
-  if (isForgot) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: '24px' }}>
-        <div style={{ maxWidth: '450px', width: '100%', background: 'white', borderRadius: '24px', padding: '40px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' }}>
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div style={{ width: '64px', height: '64px', background: '#eff6ff', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb', margin: '0 auto 16px' }}>
-              <Lock size={32} />
-            </div>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: '#1e293b' }}>Reset Password</h2>
-            <p style={{ color: '#64748b', fontSize: '14px', marginTop: '8px' }}>We'll send a recovery link to your email.</p>
-          </div>
-          
-          <div style={{ marginBottom: '24px' }}>
-            <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', marginBottom: '8px' }}>Email Address</p>
-            <input type="email" placeholder="name@company.com" style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none', background: '#f8fafc' }} />
-          </div>
-
-          <button className="btn btn-primary" style={{ width: '100%', background: '#2563eb', padding: '16px', borderRadius: '12px', fontWeight: '700' }}>Send Reset Link</button>
-          
-          <button 
-            onClick={() => setIsForgot(false)}
-            style={{ width: '100%', marginTop: '20px', background: 'transparent', border: 'none', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: '600' }}
-          >
-            <ArrowLeft size={16} /> Back to Login
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const roles = [
+    { id: 'admin', label: 'Admin', icon: ShieldCheck, desc: 'Full System Control' },
+    { id: 'staff', label: 'Staff', icon: Briefcase, desc: 'Operational Access' },
+    { id: 'customer', label: 'Customer', icon: Users, desc: 'Self-Service Hub' }
+  ];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', background: 'white' }}>
-      {/* Left Visual Panel with High-Fidelity Image */}
-      <div style={{ 
-        flex: 1, 
-        backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.8)), url("/auth-bg.png")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        display: 'flex', 
-        flexDirection: 'column', 
-        justifyContent: 'center', 
-        padding: '80px', 
-        color: 'white' 
-      }} className="auth-visual-panel">
-        <div style={{ maxWidth: '480px' }}>
-          <div style={{ width: '48px', height: '48px', background: 'rgba(255,255,255,0.15)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '32px', backdropFilter: 'blur(8px)' }}>
-            <Car size={24} />
-          </div>
-          <h1 style={{ fontSize: '48px', fontWeight: '800', marginBottom: '24px', lineHeight: '1.1', textShadow: '0 4px 12px rgba(0,0,0,0.3)' }}>Manage your fleet with precision.</h1>
-          <p style={{ fontSize: '18px', color: '#cbd5e1', lineHeight: '1.6', marginBottom: '48px' }}>
-            The all-in-one platform for automotive parts inventory, staff management, and financial reporting.
-          </p>
-          <div style={{ display: 'flex', gap: '48px' }}>
-            <div>
-              <h4 style={{ fontSize: '28px', fontWeight: '800' }}>1.2k+</h4>
-              <p style={{ fontSize: '13px', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Active Users</p>
+    <div className="min-h-screen flex items-center justify-center bg-secondary font-roboto relative overflow-hidden">
+      {/* Background Image Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="/login_mechanical_tech_detail_1777439479557.png" 
+          alt="Technical Detail" 
+          className="w-full h-full object-cover opacity-20 grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/80 to-transparent"></div>
+      </div>
+
+      {/* Decorative Circles */}
+      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+      <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]"></div>
+
+      <div className="container max-w-6xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-20 items-center">
+        {/* Brand Info */}
+        <div className="hidden lg:block animate-in fade-in slide-in-from-left-10 duration-1000">
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-16 h-16 rounded-3xl bg-primary flex items-center justify-center text-secondary shadow-accent">
+              <Zap size={32} strokeWidth={2.5} />
             </div>
-            <div>
-              <h4 style={{ fontSize: '28px', fontWeight: '800' }}>50k+</h4>
-              <p style={{ fontSize: '13px', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Parts Tracked</p>
+            <h1 className="text-white text-5xl font-black tracking-tighter m-0 uppercase italic leading-none">XTRA <span className="text-primary italic">PARTS</span></h1>
+          </div>
+          <h2 className="text-6xl font-black text-white m-0 tracking-tighter uppercase italic leading-[0.9] mb-10">
+            SECURE <br /> <span className="text-primary underline decoration-primary/20 underline-offset-[16px]">IDENTITY</span> <br /> GATEWAY
+          </h2>
+          <p className="text-white/40 text-lg font-medium leading-relaxed max-w-[500px] mb-12">
+            Access the global automotive inventory network. Authenticate your credentials to manage parts, synchronize logistics, and monitor predictive diagnostics.
+          </p>
+          
+          <div className="space-y-6">
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+                <ShieldCheck size={20} />
+              </div>
+              <p className="text-sm font-black text-white/60 uppercase tracking-widest m-0 italic">Encrypted Connection Active</p>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+                <Users size={20} />
+              </div>
+              <p className="text-sm font-black text-white/60 uppercase tracking-widest m-0 italic">Multi-Role Protocol Management</p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Auth Form */}
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px' }}>
-        <div style={{ maxWidth: '440px', width: '100%' }}>
-          <div style={{ marginBottom: '40px' }}>
-            <h2 style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', marginBottom: '8px' }}>
-              {isLogin ? 'Welcome back' : 'Create account'}
-            </h2>
-            <p style={{ color: '#64748b' }}>
-              {isLogin ? 'Please enter your details to sign in.' : 'Start your management journey today.'}
-            </p>
+        {/* Auth Card */}
+        <div className="bg-white/10 backdrop-blur-3xl p-12 rounded-[50px] border border-white/10 shadow-2xl animate-in fade-in slide-in-from-right-10 duration-1000">
+          <div className="text-center mb-10">
+            <h3 className="text-3xl font-black text-white m-0 tracking-tighter uppercase italic leading-none mb-4">
+              {isLogin ? 'Initialize Session' : 'Create Identity'}
+            </h3>
+            <p className="text-white/40 text-xs font-black uppercase tracking-[0.2em] m-0">Select Operational Role</p>
           </div>
 
-          <form onSubmit={handleSubmit}>
-            {!isLogin && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
-                <div>
-                  <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', marginBottom: '8px' }}>First Name</p>
-                  <input type="text" placeholder="John" style={{ width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none' }} />
-                </div>
-                <div>
-                  <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', marginBottom: '8px' }}>Last Name</p>
-                  <input type="text" placeholder="Doe" style={{ width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none' }} />
-                </div>
-              </div>
-            )}
+          {/* Role Selection */}
+          <div className="grid grid-cols-3 gap-4 mb-10">
+            {roles.map((role) => (
+              <button
+                key={role.id}
+                onClick={() => setSelectedRole(role.id)}
+                className={`flex flex-col items-center gap-3 p-5 rounded-[30px] border transition-all duration-300 group ${
+                  selectedRole === role.id 
+                  ? 'bg-primary border-primary shadow-accent' 
+                  : 'bg-white/5 border-white/10 hover:bg-white/10'
+                }`}
+              >
+                <role.icon size={24} className={selectedRole === role.id ? 'text-secondary' : 'text-white/40 group-hover:text-primary'} />
+                <span className={`text-[10px] font-black uppercase tracking-widest ${selectedRole === role.id ? 'text-secondary' : 'text-white/40'}`}>
+                  {role.label}
+                </span>
+              </button>
+            ))}
+          </div>
 
-            <div style={{ marginBottom: '20px' }}>
-              <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', marginBottom: '8px' }}>Email Address</p>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="relative group">
+              <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-primary transition-colors" size={20} />
               <input 
                 type="email" 
+                placeholder="OPERATIONAL EMAIL" 
+                className="w-full bg-white/5 border border-white/10 rounded-pill py-5 pl-16 pr-8 text-white font-black text-xs tracking-widest focus:outline-none focus:border-primary focus:bg-white/10 transition-all placeholder:text-white/10 uppercase"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@company.com" 
-                style={{ width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none' }} 
+                required
+              />
+            </div>
+            
+            <div className="relative group">
+              <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-primary transition-colors" size={20} />
+              <input 
+                type="password" 
+                placeholder="ACCESS KEYCODE" 
+                className="w-full bg-white/5 border border-white/10 rounded-pill py-5 pl-16 pr-8 text-white font-black text-xs tracking-widest focus:outline-none focus:border-primary focus:bg-white/10 transition-all placeholder:text-white/10 uppercase"
+                required
               />
             </div>
 
-            <div style={{ marginBottom: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', margin: 0 }}>Password</p>
-                {isLogin && (
-                  <button type="button" onClick={() => setIsForgot(true)} style={{ border: 'none', background: 'transparent', color: '#2563eb', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
-                    Forgot password?
-                  </button>
-                )}
-              </div>
-              <input type="password" placeholder="••••••••" style={{ width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none' }} />
-            </div>
-
-            <div style={{ marginBottom: '32px' }}>
-              <p style={{ fontSize: '12px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', marginBottom: '8px' }}>Access Role</p>
-              <select 
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                style={{ width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none', background: 'white' }}
-              >
-                <option value="customer">Customer Access</option>
-                <option value="admin">Administrator</option>
-                <option value="staff">Staff Member</option>
-              </select>
-            </div>
-
-            <button style={{ width: '100%', background: '#1e293b', color: 'white', padding: '14px', borderRadius: '12px', border: 'none', fontWeight: '700', fontSize: '14px', cursor: 'pointer', marginBottom: '24px' }}>
-              {isLogin ? 'Sign in' : 'Create account'}
+            <button className="w-full btn-primary flex items-center justify-center gap-3 py-6 shadow-accent mt-8 group">
+              {isLogin ? 'Authenticate Protocol' : 'Initialize Identity'} <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
             </button>
           </form>
 
-          <p style={{ textAlign: 'center', fontSize: '14px', color: '#64748b' }}>
-            {isLogin ? "Don't have an account?" : "Already have an account?"}
+          <div className="mt-10 text-center">
             <button 
-              onClick={() => setIsLogin(!isLogin)} 
-              style={{ marginLeft: '8px', border: 'none', background: 'transparent', color: '#2563eb', fontWeight: '700', cursor: 'pointer' }}
+              onClick={() => setIsLogin(!isLogin)}
+              className="text-[10px] font-black text-white/40 hover:text-primary uppercase tracking-[0.3em] transition-colors"
             >
-              {isLogin ? 'Sign up' : 'Log in'}
+              {isLogin ? "Request Access Authorization" : "Already Authenticated? Login"}
             </button>
-          </p>
+          </div>
+
+          <div className="mt-12 flex items-center justify-center gap-6 pt-10 border-t border-white/5">
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+              <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Server: Online</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+              <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">SSL: Active</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Auth from './pages/Auth';
+import Landing from './pages/Landing';
 
 // Admin Pages
 import FinancialDashboard from './pages/admin/FinancialDashboard';
@@ -10,6 +11,7 @@ import StaffManagement from './pages/admin/StaffManagement';
 import PartsManagement from './pages/admin/PartsManagement';
 import PurchaseInvoice from './pages/admin/PurchaseInvoice';
 import VendorManagement from './pages/admin/VendorManagement';
+import UserManagement from './pages/admin/UserManagement';
 
 // Staff Pages
 import CustomerRegistration from './pages/staff/CustomerRegistration';
@@ -31,14 +33,17 @@ import Profile from './pages/common/Profile';
 import Settings from './pages/common/Settings';
 import Notifications from './pages/common/Notifications';
 import MenuOverview from './pages/common/MenuOverview';
+import Features from './pages/common/Features';
 
 const App = () => {
   const [user, setUser] = useState(null); // { email, role }
   const [activeScreen, setActiveScreen] = useState('Financial');
   const [selectedAsset, setSelectedAsset] = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
 
   const handleLogin = (userData) => {
     setUser(userData);
+    setShowAuth(false);
     if (userData.role === 'admin') setActiveScreen('Financial');
     else if (userData.role === 'staff') setActiveScreen('Registration');
     else if (userData.role === 'customer') setActiveScreen('CustomerDash');
@@ -46,6 +51,7 @@ const App = () => {
 
   const handleLogout = () => {
     setUser(null);
+    setShowAuth(false);
   };
 
   const handleExploreAsset = (asset) => {
@@ -61,6 +67,7 @@ const App = () => {
       case 'Parts': return <PartsManagement />;
       case 'Purchases': return <PurchaseInvoice />;
       case 'Vendors': return <VendorManagement />;
+      case 'Users': return <UserManagement />;
       
       // Staff
       case 'Registration': return <CustomerRegistration />;
@@ -82,13 +89,18 @@ const App = () => {
       case 'Settings': return <Settings />;
       case 'Notifications': return <Notifications />;
       case 'MenuOverview': return <MenuOverview setActiveScreen={setActiveScreen} />;
+      case 'Features': return <Features />;
       
       default: return <FinancialDashboard />;
     }
   };
 
   if (!user) {
-    return <Auth onLogin={handleLogin} />;
+    return showAuth ? (
+      <Auth onLogin={handleLogin} />
+    ) : (
+      <Landing onGetStarted={() => setShowAuth(true)} />
+    );
   }
 
   return (

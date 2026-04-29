@@ -3,18 +3,19 @@ import {
   Plus, Search, Filter, Edit2, Trash2, Eye, 
   Image as ImageIcon, Upload, AlertCircle, 
   Package, TrendingDown, DollarSign, ArrowRight,
-  MoreVertical, Download, Box
+  MoreVertical, Download, Box, CheckCircle2,
+  XCircle, Zap
 } from 'lucide-react';
 import Pagination from '../../components/Pagination';
 
 const InventoryStat = ({ title, value, icon: Icon, color }) => (
-  <div className="bg-white rounded-xl shadow-material p-5 flex items-center gap-4 transition-transform hover:scale-[1.02] duration-200">
-    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${color}15`, color: color }}>
-      <Icon size={24} />
+  <div className="bg-white rounded-lg shadow-premium p-6 flex items-center gap-6 transition-all duration-300 hover:-translate-y-1">
+    <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-secondary text-primary shadow-lg">
+      <Icon size={28} />
     </div>
     <div>
-      <p className="m-0 text-[11px] font-extrabold text-text-muted uppercase tracking-wider">{title}</p>
-      <h4 className="m-0 text-xl font-extrabold text-text-main">{value}</h4>
+      <p className="m-0 text-[10px] font-black text-text-muted uppercase tracking-[0.2em] mb-1">{title}</p>
+      <h4 className="m-0 text-2xl font-black text-secondary leading-none">{value}</h4>
     </div>
   </div>
 );
@@ -23,71 +24,84 @@ const PartsManagement = () => {
   const [showAddForm, setShowAddForm] = useState(false);
 
   return (
-    <div className="pb-10">
-      {/* Header Section */}
-      <div className="flex justify-between items-center mb-10">
-        <div>
-          <h2 className="text-2xl font-extrabold text-text-main m-0 tracking-tight">Global Inventory Control</h2>
-          <p className="text-text-muted text-sm font-medium mt-1">Monitor stock levels, manage visual assets, and handle procurement.</p>
-        </div>
-        <div className="flex gap-3">
-          <button className="px-5 py-2.5 rounded-xl bg-white border border-[#d2d6da] text-text-main text-xs font-extrabold uppercase tracking-widest flex items-center gap-2 hover:bg-slate-50 shadow-sm transition-all">
-            <Download size={16} /> Export CSV
-          </button>
-          <button className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-extrabold uppercase tracking-widest flex items-center gap-2 hover:bg-black shadow-header transition-all transform active:scale-95" onClick={() => setShowAddForm(!showAddForm)}>
-            <Plus size={18} /> {showAddForm ? 'Close Editor' : 'New Catalog Entry'}
-          </button>
+    <div className="pb-10 animate-in fade-in duration-500">
+      {/* Strategic Header */}
+      <div className="bg-secondary rounded-[30px] p-10 mb-10 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/5 rounded-full blur-[100px]"></div>
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+              <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] m-0">Asset Control</p>
+            </div>
+            <h2 className="text-4xl font-black text-white m-0 tracking-tighter uppercase italic">Inventory <span className="text-primary">Core</span></h2>
+            <p className="text-white/40 text-sm font-medium mt-2 max-w-[500px]">Monitor global stock levels, manage visual catalog assets, and handle high-velocity procurement cycles.</p>
+          </div>
+          <div className="flex gap-3">
+             <button className="px-8 py-4 rounded-pill bg-white/5 border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] flex items-center gap-3 hover:bg-white/10 transition-all">
+              <Download size={16} className="text-primary" /> Archive Data
+            </button>
+             <button 
+              className="btn-primary flex items-center gap-2"
+              onClick={() => setShowAddForm(!showAddForm)}
+            >
+              <Plus size={16} /> {showAddForm ? 'Close Editor' : 'Register SKU'}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Quick Insights Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-        <InventoryStat title="Total SKUs" value="1,240" icon={Box} color="#1A73E8" />
-        <InventoryStat title="Low Stock Items" value="14" icon={AlertCircle} color="#fb8c00" />
-        <InventoryStat title="Inventory Value" value="$42,800" icon={DollarSign} color="#4caf50" />
-        <InventoryStat title="Monthly Turnover" value="84%" icon={Package} color="#e91e63" />
+        <InventoryStat title="Global SKUs" value="1,240" icon={Box} color="#FFCA08" />
+        <InventoryStat title="Low Stock Alerts" value="14" icon={AlertCircle} color="#FFCA08" />
+        <InventoryStat title="Net Value" value="$42,800" icon={DollarSign} color="#FFCA08" />
+        <InventoryStat title="Market Velocity" value="84%" icon={Zap} color="#FFCA08" />
       </div>
 
       {showAddForm && (
-        <div className="bg-white rounded-xl shadow-material relative mb-12 overflow-hidden border border-blue-500/10">
-          <div className="absolute top-0 left-0 right-0 h-16 rounded-t-xl flex items-center px-6 text-white shadow-header bg-blue-gradient">
-            <h4 className="m-0 text-base font-bold">Catalog Asset Editor</h4>
+        <div className="bg-white rounded-[30px] shadow-premium relative mb-12 overflow-hidden border border-black/5 animate-in slide-in-from-top-6">
+          <div className="bg-secondary px-10 py-6 flex items-center justify-between">
+            <h4 className="m-0 text-white text-lg font-black tracking-tight uppercase">Catalog Asset Editor</h4>
+            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-primary cursor-pointer hover:bg-white/10 transition-all" onClick={() => setShowAddForm(false)}>
+              <XCircle size={20} />
+            </div>
           </div>
-          <div className="mt-20 p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="p-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div className="lg:col-span-1">
-              <div className="h-64 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center bg-slate-50 hover:bg-slate-100 hover:border-blue-400 transition-all cursor-pointer group">
-                <div className="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center text-text-muted group-hover:scale-110 transition-transform">
+              <div className="h-72 border-2 border-dashed border-black/10 rounded-[25px] flex flex-col items-center justify-center bg-bg-main hover:bg-white hover:border-primary/50 transition-all cursor-pointer group">
+                <div className="w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
                   <Upload size={32} />
                 </div>
-                <p className="text-[12px] font-extrabold text-text-muted mt-4 tracking-widest uppercase">DRAG PHOTO HERE</p>
-                <p className="text-[10px] text-text-muted mt-1 font-bold">PNG, JPG up to 10MB</p>
+                <p className="text-[10px] font-black text-text-muted mt-6 tracking-[0.2em] uppercase">Transfer Visual Data</p>
+                <p className="text-[9px] text-text-muted mt-1 font-bold uppercase">PNG, JPG, WEBP • Max 10MB</p>
               </div>
             </div>
-            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <p className="text-[11px] font-extrabold text-text-muted uppercase tracking-widest mb-2">Part Nomenclature</p>
-                <input type="text" placeholder="e.g. V8 Fuel Injector" className="w-full px-4 py-3 rounded-xl border border-[#d2d6da] text-sm font-medium outline-none focus:border-blue-500 shadow-sm transition-all placeholder:text-text-muted/50" />
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Asset Nomenclature</p>
+                <input type="text" placeholder="e.g. V8 Fuel Injector" className="w-full px-6 py-4 rounded-pill border border-black/10 text-sm font-medium outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" />
               </div>
-              <div>
-                <p className="text-[11px] font-extrabold text-text-muted uppercase tracking-widest mb-2">Global SKU</p>
-                <input type="text" placeholder="e.g. PRT-900X" className="w-full px-4 py-3 rounded-xl border border-[#d2d6da] text-sm font-medium outline-none focus:border-blue-500 shadow-sm transition-all placeholder:text-text-muted/50" />
+              <div className="space-y-2">
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Universal SKU</p>
+                <input type="text" placeholder="e.g. PRT-900X" className="w-full px-6 py-4 rounded-pill border border-black/10 text-sm font-medium outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" />
               </div>
-              <div>
-                <p className="text-[11px] font-extrabold text-text-muted uppercase tracking-widest mb-2">Base Unit Price ($)</p>
-                <input type="number" placeholder="0.00" className="w-full px-4 py-3 rounded-xl border border-[#d2d6da] text-sm font-medium outline-none focus:border-blue-500 shadow-sm transition-all placeholder:text-text-muted/50" />
+              <div className="space-y-2">
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Unit Valuation ($)</p>
+                <input type="number" placeholder="0.00" className="w-full px-6 py-4 rounded-pill border border-black/10 text-sm font-medium outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" />
               </div>
-              <div>
-                <p className="text-[11px] font-extrabold text-text-muted uppercase tracking-widest mb-2">Inventory Category</p>
-                <select className="w-full px-4 py-3 rounded-xl border border-[#d2d6da] text-sm font-medium outline-none focus:border-blue-500 shadow-sm transition-all bg-white cursor-pointer appearance-none">
+              <div className="space-y-2">
+                <p className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Warehouse Cluster</p>
+                <select className="w-full px-6 py-4 rounded-pill border border-black/10 text-sm font-bold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all bg-white cursor-pointer appearance-none">
                   <option>Engine Components</option>
                   <option>Braking Systems</option>
                   <option>Electrical</option>
                   <option>Body & Trim</option>
                 </select>
               </div>
-              <div className="md:col-span-2 flex justify-end gap-4 mt-4">
-                <button className="px-6 py-2.5 rounded-xl bg-slate-50 border border-[#d2d6da] text-text-main text-xs font-extrabold uppercase tracking-widest hover:bg-slate-100 transition-colors shadow-sm" onClick={() => setShowAddForm(false)}>Cancel Edit</button>
-                <button className="px-8 py-3 rounded-xl bg-blue-500 text-white text-xs font-extrabold uppercase tracking-widest hover:bg-blue-600 shadow-header transition-all transform active:scale-95">Publish Entry</button>
+              <div className="md:col-span-2 flex justify-end gap-4 mt-4 pt-6 border-t border-black/5">
+                <button className="px-8 py-3 rounded-pill text-secondary font-black text-[10px] uppercase tracking-widest hover:bg-black/5 transition-all" onClick={() => setShowAddForm(false)}>Abort Change</button>
+                <button className="btn-primary">Synchronize Entry</button>
               </div>
             </div>
           </div>
@@ -95,74 +109,77 @@ const PartsManagement = () => {
       )}
 
       {/* Main Catalog Card */}
-      <div className="bg-white rounded-xl shadow-material relative mt-10 overflow-hidden border border-slate-100">
-        <div className="absolute top-0 left-0 right-0 h-16 rounded-t-xl flex items-center px-6 text-white shadow-header bg-dark-gradient">
-          <div className="flex justify-between w-full items-center">
-            <h4 className="m-0 text-base font-bold">Live Product Catalog</h4>
-            <div className="bg-white/10 rounded-lg px-3 py-1.5 flex items-center gap-2 border border-white/10 group focus-within:bg-white/20 transition-all">
-              <Search size={14} className="text-white" />
-              <input type="text" placeholder="Quick search..." className="bg-transparent border-none text-white text-xs outline-none w-40 placeholder:text-white/50" />
-            </div>
+      <div className="bg-white rounded-[30px] shadow-premium overflow-hidden border border-black/5">
+        <div className="px-10 py-8 border-b border-black/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <h4 className="m-0 text-xl font-black text-secondary tracking-tight uppercase italic">Operational Catalog</h4>
+          <div className="relative group w-full md:w-auto">
+            <Search size={16} className="absolute left-5 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors" />
+            <input 
+              type="text" 
+              placeholder="Quick search nodes..." 
+              className="w-full md:w-80 bg-bg-main border-none text-secondary pl-14 pr-6 py-3.5 rounded-pill outline-none focus:ring-2 focus:ring-primary/30 transition-all text-xs font-bold" 
+            />
           </div>
         </div>
         
-        <div className="mt-20">
+        <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
-              <tr>
-                <th className="pl-6 py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">PRODUCT ASSET</th>
-                <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">CATEGORY</th>
-                <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">AVAILABILITY</th>
-                <th className="py-4 text-[11px] uppercase text-text-muted font-extrabold border-b border-[#f0f2f5] text-left">VALUATION</th>
-                <th className="pr-6 py-4 border-b border-[#f0f2f5] text-right text-[11px] uppercase text-text-muted font-extrabold">MGMT</th>
+              <tr className="bg-bg-main/50">
+                <th className="pl-10 py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Asset Identity</th>
+                <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Category</th>
+                <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Operational Flow</th>
+                <th className="py-5 text-[9px] uppercase text-text-muted font-black tracking-[0.3em] text-left">Valuation</th>
+                <th className="pr-10 py-5 text-right text-[9px] uppercase text-text-muted font-black tracking-[0.3em]">Actions</th>
               </tr>
             </thead>
             <tbody>
               {[
-                { name: 'Ceramic Brake Pads', sku: 'SKU-BR-001', cat: 'BRAKING', stock: 45, price: 124.99, status: 'IN STOCK', color: '#10b981' },
-                { name: 'Synthetic Oil Filter', sku: 'SKU-OL-992', cat: 'MAINTENANCE', stock: 8, price: 18.50, status: 'LOW STOCK', color: '#f59e0b' },
-                { name: 'LED Headlight Unit', sku: 'SKU-EL-404', cat: 'ELECTRICAL', stock: 0, price: 299.00, status: 'OUT OF STOCK', color: '#ef4444' },
-                { name: 'Air Intake Filter', sku: 'SKU-AI-112', cat: 'ENGINE', stock: 120, price: 45.00, status: 'IN STOCK', color: '#10b981' },
+                { name: 'Ceramic Brake Pads', sku: 'SKU-BR-001', cat: 'BRAKING', stock: 45, price: 124.99, status: 'NOMINAL', color: '#FFCA08' },
+                { name: 'Synthetic Oil Filter', sku: 'SKU-OL-992', cat: 'MAINTENANCE', stock: 8, price: 18.50, status: 'LOW FLOW', color: '#6c757d' },
+                { name: 'LED Headlight Unit', sku: 'SKU-EL-404', cat: 'ELECTRICAL', stock: 0, price: 299.00, status: 'DEPLETED', color: '#ef4444' },
+                { name: 'Air Intake Filter', sku: 'SKU-AI-112', cat: 'ENGINE', stock: 120, price: 45.00, status: 'NOMINAL', color: '#FFCA08' },
               ].map((item, idx) => (
-                <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                  <td className="pl-6 py-5 border-b border-[#f0f2f5]">
+                <tr key={idx} className="hover:bg-bg-main/30 transition-colors group">
+                  <td className="pl-10 py-6 border-b border-black/5">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-text-muted shadow-sm">
-                        <ImageIcon size={20} />
+                      <div className="w-14 h-14 rounded-2xl bg-bg-main flex items-center justify-center text-secondary border border-black/5 shadow-sm group-hover:scale-110 group-hover:bg-secondary group-hover:text-primary transition-all duration-500">
+                        <ImageIcon size={24} />
                       </div>
                       <div>
-                        <p className="font-extrabold text-sm m-0 text-text-main tracking-tight leading-none mb-1">{item.name}</p>
-                        <p className="text-[10px] text-text-muted m-0 font-extrabold uppercase tracking-widest">{item.sku}</p>
+                        <p className="font-black text-sm m-0 text-secondary tracking-tight leading-none mb-1.5">{item.name}</p>
+                        <p className="text-[9px] text-text-muted m-0 font-black uppercase tracking-widest">{item.sku}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="py-5 border-b border-[#f0f2f5]">
-                    <span className="text-[10px] font-extrabold text-text-muted bg-slate-100 px-3 py-1 rounded-md tracking-wider border border-slate-200 uppercase shadow-sm">{item.cat}</span>
+                  <td className="py-6 border-b border-black/5">
+                    <span className="text-[9px] font-black px-4 py-1.5 rounded-pill tracking-widest border uppercase bg-bg-main text-secondary border-black/10 shadow-sm">{item.cat}</span>
                   </td>
-                  <td className="py-5 border-b border-[#f0f2f5]">
-                    <div className="flex flex-col gap-1">
+                  <td className="py-6 border-b border-black/5">
+                    <div className="flex flex-col gap-1.5">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full shadow-sm" style={{ backgroundColor: item.color }}></div>
-                        <span className="text-xs font-extrabold uppercase tracking-tight" style={{ color: item.color }}>{item.status}</span>
+                        <div className={`w-1.5 h-1.5 rounded-full ${item.status === 'DEPLETED' ? 'bg-red-500' : 'bg-primary'}`}></div>
+                        <span className={`text-[10px] font-black uppercase tracking-widest ${item.status === 'DEPLETED' ? 'text-red-500' : 'text-secondary'}`}>{item.status}</span>
                       </div>
-                      <p className="text-[11px] text-text-muted m-0 font-extrabold tracking-widest uppercase">{item.stock} UNITS</p>
+                      <p className="text-[9px] text-text-muted m-0 font-black tracking-tighter uppercase">{item.stock} UNITS IN BUFFER</p>
                     </div>
                   </td>
-                  <td className="py-5 border-b border-[#f0f2f5]">
-                    <p className="text-sm font-extrabold m-0 text-text-main tracking-tight">${item.price.toFixed(2)}</p>
+                  <td className="py-6 border-b border-black/5">
+                    <p className="text-sm font-black m-0 text-secondary tracking-tight italic">${item.price.toFixed(2)}</p>
                   </td>
-                  <td className="pr-6 py-5 border-b border-[#f0f2f5] text-right">
-                    <div className="flex justify-end gap-2">
-                      <button className="p-2 rounded-lg bg-slate-50 text-text-muted hover:text-text-main hover:bg-slate-100 transition-all shadow-sm border border-slate-100"><Edit2 size={14} /></button>
-                      <button className="p-2 rounded-lg bg-slate-50 text-red-400 hover:text-red-600 hover:bg-red-50 transition-all shadow-sm border border-slate-100"><Trash2 size={14} /></button>
-                      <button className="p-2 rounded-lg bg-slate-50 text-text-muted hover:text-text-main hover:bg-slate-100 transition-all shadow-sm border border-slate-100"><MoreVertical size={14} /></button>
+                  <td className="pr-10 py-6 border-b border-black/5 text-right">
+                    <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-4 group-hover:translate-x-0">
+                      <button className="p-3 rounded-full bg-bg-main text-secondary hover:bg-primary hover:text-secondary transition-all shadow-sm"><Edit2 size={14} /></button>
+                      <button className="p-3 rounded-full bg-bg-main text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm"><Trash2 size={14} /></button>
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <Pagination totalItems={1240} itemsPerPage={10} currentPage={1} />
+          <div className="px-10 py-6 bg-bg-main/20">
+            <Pagination totalItems={1240} itemsPerPage={10} currentPage={1} />
+          </div>
         </div>
       </div>
     </div>
