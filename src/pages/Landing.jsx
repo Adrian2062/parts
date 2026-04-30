@@ -4,6 +4,7 @@ import {
   CheckCircle2, ChevronRight, Phone, Mail, Share2, 
   Settings, Truck, Wrench, Activity, Search, LayoutGrid
 } from 'lucide-react';
+import heroBg from '../assets/landing_hero.png';
 
 const Landing = ({ onGetStarted }) => {
   return (
@@ -44,7 +45,7 @@ const Landing = ({ onGetStarted }) => {
         {/* Real Hero Image Background */}
         <div className="absolute inset-0 z-0">
           <img 
-            src="/landing_parts_inventory_hero_1777439403164.png" 
+            src={heroBg} 
             alt="Automotive Parts Warehouse" 
             className="w-full h-full object-cover opacity-30 grayscale hover:grayscale-0 transition-all duration-1000 scale-105 hover:scale-100"
           />
@@ -104,11 +105,16 @@ const Landing = ({ onGetStarted }) => {
 
           <div className="relative animate-in fade-in slide-in-from-right-10 duration-1000 delay-300">
             <div className="relative z-20 hover:scale-105 transition-transform duration-700 cursor-pointer">
-               <div className="bg-primary/10 rounded-[60px] aspect-[4/3] flex items-center justify-center border border-primary/20 backdrop-blur-3xl overflow-hidden group">
+               <div className="bg-primary/10 rounded-[60px] aspect-[4/3] flex items-center justify-center border border-primary/20 backdrop-blur-3xl overflow-hidden group relative">
+                  <img 
+                    src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000&auto=format&fit=crop" 
+                    alt="OS Dashboard Preview" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-all duration-700 group-hover:scale-105 mix-blend-overlay"
+                  />
                   <Settings size={300} className="text-primary/20 absolute -right-20 -bottom-20 rotate-12 transition-all duration-700 group-hover:scale-110" />
-                  <div className="relative z-10 text-center">
-                    <LayoutGrid size={120} className="text-primary mx-auto mb-6 group-hover:rotate-90 transition-transform duration-700" />
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.5em] m-0">XTRA INVENTORY OS v4.0</p>
+                  <div className="relative z-10 text-center bg-black/40 p-8 rounded-3xl backdrop-blur-md border border-white/10 group-hover:bg-black/60 transition-colors">
+                    <LayoutGrid size={80} className="text-primary mx-auto mb-4 group-hover:rotate-90 transition-transform duration-700" />
+                    <p className="text-[10px] font-black text-white uppercase tracking-[0.5em] m-0">XTRA INVENTORY OS v4.0</p>
                   </div>
                </div>
             </div>
@@ -193,15 +199,15 @@ const Landing = ({ onGetStarted }) => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { name: 'TITAN TURBO-X', class: 'ENGINE COMPONENT', price: '1,250', stock: '12' },
-              { name: 'NEURO-BRAKE S2', class: 'SAFETY SYSTEM', price: '850', stock: '45' },
-              { name: 'QUANTUM SUSPENSION', class: 'CHASSIS MODULE', price: '2,180', stock: '8' },
+              { name: 'TITAN TURBO-X', class: 'ENGINE COMPONENT', price: '1,250', stock: '12', img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=80' },
+              { name: 'NEURO-BRAKE S2', class: 'SAFETY SYSTEM', price: '850', stock: '45', img: 'https://images.unsplash.com/photo-1617469165786-8007eda3caa7?auto=format&fit=crop&w=1000&q=80' },
+              { name: 'QUANTUM SUSPENSION', class: 'CHASSIS MODULE', price: '2,180', stock: '8', img: 'https://images.unsplash.com/photo-1605342129532-61361c470876?auto=format&fit=crop&w=1000&q=80' },
             ].map((part, idx) => (
               <div key={idx} className="bg-white rounded-[40px] overflow-hidden shadow-premium group">
                 <div className="h-64 bg-bg-main relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <Settings size={100} className="text-secondary/10 group-hover:scale-125 transition-transform duration-700 group-hover:rotate-45" />
-                  <div className="absolute top-6 left-6 px-4 py-2 rounded-pill bg-secondary text-primary text-[9px] font-black uppercase tracking-widest shadow-lg">
+                  <img src={part.img} alt={part.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90" />
+                  <div className="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <div className="absolute top-6 left-6 px-4 py-2 rounded-pill bg-secondary text-primary text-[9px] font-black uppercase tracking-widest shadow-lg z-10">
                     {part.class}
                   </div>
                 </div>

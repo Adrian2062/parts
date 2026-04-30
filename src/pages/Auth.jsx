@@ -71,28 +71,30 @@ const Auth = ({ onLogin }) => {
             <h3 className="text-3xl font-black text-white m-0 tracking-tighter uppercase italic leading-none mb-4">
               {isLogin ? 'Initialize Session' : 'Create Identity'}
             </h3>
-            <p className="text-white/40 text-xs font-black uppercase tracking-[0.2em] m-0">Select Operational Role</p>
+            {isLogin && <p className="text-white/40 text-xs font-black uppercase tracking-[0.2em] m-0">Select Operational Role</p>}
           </div>
 
           {/* Role Selection */}
-          <div className="grid grid-cols-3 gap-4 mb-10">
-            {roles.map((role) => (
-              <button
-                key={role.id}
-                onClick={() => setSelectedRole(role.id)}
-                className={`flex flex-col items-center gap-3 p-5 rounded-[30px] border transition-all duration-300 group ${
-                  selectedRole === role.id 
-                  ? 'bg-primary border-primary shadow-accent' 
-                  : 'bg-white/5 border-white/10 hover:bg-white/10'
-                }`}
-              >
-                <role.icon size={24} className={selectedRole === role.id ? 'text-secondary' : 'text-white/40 group-hover:text-primary'} />
-                <span className={`text-[10px] font-black uppercase tracking-widest ${selectedRole === role.id ? 'text-secondary' : 'text-white/40'}`}>
-                  {role.label}
-                </span>
-              </button>
-            ))}
-          </div>
+          {isLogin && (
+            <div className="grid grid-cols-3 gap-4 mb-10">
+              {roles.map((role) => (
+                <button
+                  key={role.id}
+                  onClick={() => setSelectedRole(role.id)}
+                  className={`flex flex-col items-center gap-3 p-5 rounded-[30px] border transition-all duration-300 group ${
+                    selectedRole === role.id 
+                    ? 'bg-primary border-primary shadow-accent' 
+                    : 'bg-white/5 border-white/10 hover:bg-white/10'
+                  }`}
+                >
+                  <role.icon size={24} className={selectedRole === role.id ? 'text-secondary' : 'text-white/40 group-hover:text-primary'} />
+                  <span className={`text-[10px] font-black uppercase tracking-widest ${selectedRole === role.id ? 'text-secondary' : 'text-white/40'}`}>
+                    {role.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="relative group">
@@ -124,7 +126,11 @@ const Auth = ({ onLogin }) => {
 
           <div className="mt-10 text-center">
             <button 
-              onClick={() => setIsLogin(!isLogin)}
+              onClick={() => {
+                const newIsLogin = !isLogin;
+                setIsLogin(newIsLogin);
+                if (!newIsLogin) setSelectedRole('customer');
+              }}
               className="text-[10px] font-black text-white/40 hover:text-primary uppercase tracking-[0.3em] transition-colors"
             >
               {isLogin ? "Request Access Authorization" : "Already Authenticated? Login"}
